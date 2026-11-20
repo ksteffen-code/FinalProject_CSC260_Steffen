@@ -8,9 +8,9 @@ namespace FinalProject_CSC260_Steffen.Classes
     {
         private double _rating;
 
-        public string Title { get; protected set;  }
-        public string Author { get; protected set; }
-        protected int PageCount { get; set; }
+        public string Title { get; set;  }
+        public string Author { get; set; }
+        public int PageCount { get; set; }
         public DateTime DateAdded { get; private set; }
         public ReadingStatus Status { get; set; }
 
@@ -30,12 +30,12 @@ namespace FinalProject_CSC260_Steffen.Classes
             Title = title;
             Author = author;
             PageCount = pageCount;
-            Status = Status;
+            Status = status;
             Rating = rating;
             DateAdded = DateTime.Now;
         }
 
-        public abstract GetDetails();
+        public abstract string GetDetails();
         public abstract string GetTypeLabel();
 
     }
