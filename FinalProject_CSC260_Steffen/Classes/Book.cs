@@ -8,8 +8,8 @@ namespace FinalProject_CSC260_Steffen.Classes
     {
         private double _rating;
 
-        protected string Title { get; set;  }
-        protected string Author { get; set; }
+        public string Title { get; protected set;  }
+        public string Author { get; protected set; }
         protected int PageCount { get; set; }
         public DateTime DateAdded { get; private set; }
         public ReadingStatus Status { get; set; }
@@ -25,7 +25,7 @@ namespace FinalProject_CSC260_Steffen.Classes
             }
         }
 
-        protected Book(string title, string author, int pageCount, ReadingStatus, double rating)
+        protected Book(string title, string author, int pageCount, ReadingStatus status, double rating)
         {
             Title = title;
             Author = author;
