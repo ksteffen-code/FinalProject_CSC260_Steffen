@@ -1,6 +1,6 @@
 ﻿namespace FinalProject_CSC260_Steffen
 {
-    partial class EditForm
+    partial class EditBookForm
     {
         /// <summary>
         /// Required designer variable.
@@ -235,6 +235,7 @@
             btnUpdate.TabIndex = 24;
             btnUpdate.Text = "Update";
             btnUpdate.UseVisualStyleBackColor = true;
+            btnUpdate.Click += btnUpdate_Click;
             // 
             // btnCancel
             // 
@@ -244,6 +245,7 @@
             btnCancel.TabIndex = 25;
             btnCancel.Text = "Cancel";
             btnCancel.UseVisualStyleBackColor = true;
+            btnCancel.Click += btnCancel_Click;
             // 
             // btnRemove
             // 
@@ -253,6 +255,7 @@
             btnRemove.TabIndex = 26;
             btnRemove.Text = "Remove";
             btnRemove.UseVisualStyleBackColor = true;
+            btnRemove.Click += btnRemove_Click;
             // 
             // dateTimePicker1
             // 
@@ -273,7 +276,7 @@
             lblAuthorPlaceholder.TabIndex = 28;
             lblAuthorPlaceholder.Text = "Author Placeholder";
             // 
-            // EditForm
+            // EditBookForm
             // 
             AutoScaleDimensions = new SizeF(10F, 25F);
             AutoScaleMode = AutoScaleMode.Font;
@@ -299,8 +302,9 @@
             Controls.Add(lblTitle);
             Controls.Add(lblDateAdded);
             Controls.Add(lblTitlePlaceholder);
-            Name = "EditForm";
+            Name = "EditBookForm";
             Text = "S";
+            Load += EditBookForm_Load;
             grpStatus.ResumeLayout(false);
             grpStatus.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)nudRating).EndInit();
