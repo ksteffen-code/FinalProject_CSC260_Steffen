@@ -1,4 +1,5 @@
-﻿using System;
+﻿using FinalProject_CSC260_Steffen.Classes;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;

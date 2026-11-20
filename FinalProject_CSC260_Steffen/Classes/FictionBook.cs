@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using System.Text;
 
-namespace FinalProject_CSC260_Steffen
+namespace FinalProject_CSC260_Steffen.Classes
 {
     public class FictionBook
     {
@@ -15,7 +15,11 @@ namespace FinalProject_CSC260_Steffen
 
         public string GetTypeLabel()
         {
-
+            if (lblType == "Fiction")
+            {
+                lblGenre.Text = "Genre";
+            }
+            
         }
     }
 }

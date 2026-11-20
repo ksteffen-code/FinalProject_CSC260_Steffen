@@ -2,15 +2,15 @@
 using System.Collections.Generic;
 using System.Text;
 
-namespace FinalProject_CSC260_Steffen
+namespace FinalProject_CSC260_Steffen.Classes
 {
     public abstract class Book
     {
         private double _rating;
 
-        public string Title { get; set;  }
-        public string Author { get; set; }
-        public int PageCount { get; set; }
+        protected string Title { get; set;  }
+        protected string Author { get; set; }
+        protected int PageCount { get; set; }
         public DateTime DateAdded { get; private set; }
         public ReadingStatus Status { get; set; }
 
