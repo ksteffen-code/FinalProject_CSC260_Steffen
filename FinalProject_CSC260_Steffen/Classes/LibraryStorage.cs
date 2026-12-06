@@ -20,8 +20,10 @@ namespace FinalProject_CSC260_Steffen.Classes
             foreach (Book b in library.GetAllBooks())
             {
                 string extra = "";
-                if (b is FictionBook fb) extra = fb.Genre;
-                else if (b is NonFictionBook nb) extra = nb.Subject;
+                if (b is FictionBook) 
+                    extra = ((FictionBook)b).Genre;
+                else if (b is NonFictionBook) 
+                    extra = ((NonFictionBook)b).Subject;
 
                 string line = string.Join("|",
                     b.GetTypeLabel(),
@@ -39,8 +41,29 @@ namespace FinalProject_CSC260_Steffen.Classes
         }
 
         public Library LoadFromFile() 
-        { 
+        {
+            Library library = new Library();
 
+            if (!File.Exists(filePath))
+                return library;
+
+            foreach (string line in File.ReadAllLines(filePath))
+            {
+                string[] p = line.Split('|');
+                int pages = int.Parse(p[3]);
+                ReadingStatus status = Enum.Parse<ReadingStatus>(p[4]);
+                double rating = double.Parse(p[5]);
+
+                Book book;
+                if (p[0] == "Fiction")
+                    book = new FictionBook(p[1], p[2], pages, status, rating, p[6]);
+                else
+                    book = new NonFictionBook(p[1], p[2], pages, status, rating, p[6]);
+                book.DateAdded = DateTime.Parse(p[7]);
+                library.AddBook(book);
+            }
+
+            return library;
         }
 
     }

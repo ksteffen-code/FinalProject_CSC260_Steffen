@@ -5,8 +5,12 @@ namespace FinalProject_CSC260_Steffen
 {
     public partial class MainForm : Form
     {
-        private Library library = new Library();
-        //private LibraryStorage storage = new LibraryStorage("library.json");
+        private Library library;
+        private LibraryStorage storage;
+        //storage = new LibraryStorage("library.json");
+        //library = storage.LoadFromFile();
+
+        //stroage.SaveToFile(library);
 
         public MainForm()
         {

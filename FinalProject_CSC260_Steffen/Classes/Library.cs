@@ -11,7 +11,6 @@ namespace FinalProject_CSC260_Steffen.Classes
 
         public void AddBook(Book book)
         {
-            if (book == null) throw new ArgumentNullException(nameof(book));
             books.Add(book);
         }
 
@@ -20,10 +19,9 @@ namespace FinalProject_CSC260_Steffen.Classes
             return books.Remove(book);
         }
 
-        //Methods
         public IReadOnlyList<Book> GetAllBooks()
         {
-            return books.AsReadOnly();
+            return books;
         }
 
         
@@ -31,8 +29,7 @@ namespace FinalProject_CSC260_Steffen.Classes
         {
             List<Book> bookResult = new List<Book>();
 
-            if (searchText == null)
-                    return bookResult;
+            searchText = searchText.ToLower();
 
             foreach (Book b in books)
             {

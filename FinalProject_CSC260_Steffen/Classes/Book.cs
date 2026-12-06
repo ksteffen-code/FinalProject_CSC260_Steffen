@@ -11,7 +11,7 @@ namespace FinalProject_CSC260_Steffen.Classes
         public string Title { get; set;  }
         public string Author { get; set; }
         public int PageCount { get; set; }
-        public DateTime DateAdded { get; private set; }
+        public DateTime DateAdded { get; set; }
         public ReadingStatus Status { get; set; }
 
         public double Rating
