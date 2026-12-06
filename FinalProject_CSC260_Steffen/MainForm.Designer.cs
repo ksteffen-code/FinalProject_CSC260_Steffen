@@ -52,6 +52,9 @@
             lblTBR = new Label();
             lblAverageRating = new Label();
             gvLibrary = new DataGridView();
+            colTitle = new DataGridViewTextBoxColumn();
+            colAuthor = new DataGridViewTextBoxColumn();
+            colStatus = new DataGridViewTextBoxColumn();
             btnEdit = new Button();
             btnRemove = new Button();
             btnAdd = new Button();
@@ -278,12 +281,44 @@
             // 
             // gvLibrary
             // 
+            gvLibrary.AllowUserToAddRows = false;
+            gvLibrary.AllowUserToDeleteRows = false;
+            gvLibrary.AllowUserToResizeColumns = false;
             gvLibrary.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            gvLibrary.Columns.AddRange(new DataGridViewColumn[] { colTitle, colAuthor, colStatus });
             gvLibrary.Location = new Point(64, 224);
+            gvLibrary.MultiSelect = false;
             gvLibrary.Name = "gvLibrary";
+            gvLibrary.ReadOnly = true;
+            gvLibrary.RowHeadersVisible = false;
             gvLibrary.RowHeadersWidth = 62;
+            gvLibrary.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             gvLibrary.Size = new Size(350, 360);
             gvLibrary.TabIndex = 23;
+            // 
+            // colTitle
+            // 
+            colTitle.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
+            colTitle.HeaderText = "Title";
+            colTitle.MinimumWidth = 8;
+            colTitle.Name = "colTitle";
+            colTitle.ReadOnly = true;
+            // 
+            // colAuthor
+            // 
+            colAuthor.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
+            colAuthor.HeaderText = "Author";
+            colAuthor.MinimumWidth = 8;
+            colAuthor.Name = "colAuthor";
+            colAuthor.ReadOnly = true;
+            // 
+            // colStatus
+            // 
+            colStatus.HeaderText = "Status";
+            colStatus.MinimumWidth = 8;
+            colStatus.Name = "colStatus";
+            colStatus.ReadOnly = true;
+            colStatus.Width = 150;
             // 
             // btnEdit
             // 
@@ -293,7 +328,6 @@
             btnEdit.TabIndex = 24;
             btnEdit.Text = "Edit";
             btnEdit.UseVisualStyleBackColor = true;
-            btnEdit.Click += btnEdit_Click;
             // 
             // btnRemove
             // 
@@ -303,7 +337,6 @@
             btnRemove.TabIndex = 25;
             btnRemove.Text = "Remove";
             btnRemove.UseVisualStyleBackColor = true;
-            btnRemove.Click += btnRemove_Click;
             // 
             // btnAdd
             // 
@@ -398,6 +431,7 @@
             Controls.Add(lblAuthor);
             Controls.Add(lblTitle);
             Name = "MainForm";
+            StartPosition = FormStartPosition.CenterParent;
             Text = "My Library";
             FormClosing += MainForm_FormClosing;
             Load += MainForm_Load;
@@ -444,5 +478,8 @@
         private ComboBox cbStatusSearch;
         private Button btnClearSearch;
         private Button btnSearch;
+        private DataGridViewTextBoxColumn colTitle;
+        private DataGridViewTextBoxColumn colAuthor;
+        private DataGridViewTextBoxColumn colStatus;
     }
 }

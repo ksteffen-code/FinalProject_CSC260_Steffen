@@ -235,7 +235,6 @@
             btnUpdate.TabIndex = 24;
             btnUpdate.Text = "Update";
             btnUpdate.UseVisualStyleBackColor = true;
-            btnUpdate.Click += btnUpdate_Click;
             // 
             // btnCancel
             // 
@@ -245,7 +244,7 @@
             btnCancel.TabIndex = 25;
             btnCancel.Text = "Cancel";
             btnCancel.UseVisualStyleBackColor = true;
-            btnCancel.Click += btnCancel_Click;
+
             // 
             // btnRemove
             // 

@@ -16,10 +16,10 @@ namespace FinalProject_CSC260_Steffen
             InitializeComponent();
         }
         private Book bookToEdit;
-        public bool WasRemoved(Book book)
+        /*public bool WasRemoved(Book book)
         {
 
-        }
+        }*/
 
 
 
@@ -35,7 +35,7 @@ namespace FinalProject_CSC260_Steffen
 
         private void btnRemove_Click(object sender, EventArgs e)
         {
-            return books.Remove(book);
+            //return books.Remove(book);
         }
 
         private void EditBookForm_Load(object sender, EventArgs e)

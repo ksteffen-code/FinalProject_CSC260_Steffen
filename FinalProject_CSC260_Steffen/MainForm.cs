@@ -6,7 +6,7 @@ namespace FinalProject_CSC260_Steffen
     public partial class MainForm : Form
     {
         private Library library = new Library();
-        private LibraryStorage storage = new LibraryStorage("library.json");
+        //private LibraryStorage storage = new LibraryStorage("library.json");
 
         public MainForm()
         {
@@ -23,20 +23,25 @@ namespace FinalProject_CSC260_Steffen
 
         }
 
-        private void RefreshGrid(IEnumerable<Book> books)
+        private void RefreshGrid(IEnumerable<Book>books)
         {
+            gvLibrary.Rows.Clear();
 
+            foreach (Book b in books)
+            {
+                int index = gvLibrary.Rows.Add(b.Title, b.Author, b.Status.ToString());
+            }
         }
 
         private void UpdateStatistics()
         {
-;
+
         }
 
-        private Book GetSelectedBook()
+        /*private Book GetSelectedBook()
         {
             
-        }
+        }*/
 
         //Buttons
         private void btnSearch_Click(object sender, EventArgs e)
@@ -73,8 +78,8 @@ namespace FinalProject_CSC260_Steffen
 
         private void btnRemove_Click(object sender, EventArgs e)
         {
-            Book selected = GetSelectedBook();
-            if (selected == null) return;
+            //Book selected = GetSelectedBook();
+            /*if (selected == null) return;
 
             var result = MessageBox.Show($"Remove '{selected.Title}'?", "Confirm", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
 
@@ -84,12 +89,12 @@ namespace FinalProject_CSC260_Steffen
                 RefreshGrid(library.GetAllBooks());
                 UpdateStatistics();
             }
-        }
+*/        }
 
         private void btnEdit_Click(object sender, EventArgs e)
         {
-            Book selected = GetSelectedBook();
-            if (selected == null) return;
+            //Book selected = GetSelectedBook();
+            //if (selected == null) return;
 
             //OPEN IN EDITBOOK FORM
         }
