@@ -295,6 +295,7 @@
             gvLibrary.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             gvLibrary.Size = new Size(350, 360);
             gvLibrary.TabIndex = 23;
+            gvLibrary.CellDoubleClick += gvLibrary_CellDoubleClick;
             // 
             // colTitle
             // 

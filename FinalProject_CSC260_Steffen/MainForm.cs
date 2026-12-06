@@ -7,10 +7,6 @@ namespace FinalProject_CSC260_Steffen
     {
         private Library library;
         private LibraryStorage storage;
-        //storage = new LibraryStorage("library.json");
-        //library = storage.LoadFromFile();
-
-        //stroage.SaveToFile(library);
 
         public MainForm()
         {
@@ -19,42 +15,80 @@ namespace FinalProject_CSC260_Steffen
 
         private void MainForm_Load(object sender, EventArgs e)
         {
+            storage = new LibraryStorage("library.txt");
+            library = storage.LoadFromFile();
 
+            cbType.Items.Clear();
+            cbType.Items.Add("Fiction");
+            cbType.Items.Add("Non-Fiction");
+
+            cbStatusSearch.Items.Clear();
+            cbStatusSearch.Items.Add("Finished");
+            cbStatusSearch.Items.Add("Reading");
+            cbStatusSearch.Items.Add("TBR");
+
+            nudRating.Enabled = false;
+
+            RefreshGrid(library.GetAllBooks());
+            UpdateStatistics();
         }
 
         private void MainForm_FormClosing(object sender, FormClosingEventArgs e)
         {
-
+            storage.SaveToFile(library);
         }
 
-        private void RefreshGrid(IEnumerable<Book>books)
+        private void RefreshGrid(IEnumerable<Book> books)
         {
             gvLibrary.Rows.Clear();
 
             foreach (Book b in books)
             {
                 int index = gvLibrary.Rows.Add(b.Title, b.Author, b.Status.ToString());
+                gvLibrary.Rows[index].Tag = b;
             }
         }
 
         private void UpdateStatistics()
         {
-
+            txtTotalBooks.Text += library.GetTotalCount();
+            txtTBR.Text += library.GetCountByStatus(ReadingStatus.TBR);
+            txtAvgRating.Text += library.GetAverageRating().ToString("0.0");
         }
 
-        /*private Book GetSelectedBook()
+        private Book GetSelectedBook()
         {
-            
-        }*/
+            if (gvLibrary.CurrentRow == null)
+                return null;
+
+            return (Book)gvLibrary.CurrentRow.Tag;
+        }
 
         //Buttons
         private void btnSearch_Click(object sender, EventArgs e)
         {
-            
+            List<Book> results = library.FindBooks(txtTitleOrAuthorSearch.Text);
+
+            if (cbStatusSearch.SelectedIndex >= 0)
+            {
+                ReadingStatus status = (ReadingStatus)cbStatusSearch.SelectedIndex;
+                List<Book> filtered = new List<Book>();
+
+                foreach (Book b in results)
+                {
+                    if (b.Status == status)
+                        filtered.Add(b);
+                }
+
+                results = filtered;
+            }
+
+            RefreshGrid(results);
         }
 
         private void btnClearSearch_Click(object sender, EventArgs e)
         {
+            cbStatusSearch.SelectedIndex = -1;
             cbStatusSearch.Text = "Status";
             txtTitleOrAuthorSearch.Clear();
             RefreshGrid(library.GetAllBooks());
@@ -71,8 +105,8 @@ namespace FinalProject_CSC260_Steffen
         {
             txtTitle.Clear();
             txtAuthor.Clear();
-            nudPageCount.Value = 0;
-            cbType.Text = "";
+            nudPageCount.Value = 1;
+            cbType.SelectedIndex = -1;
             cbGenre.Text = "";
             rbFinished.Checked = false;
             rbReading.Checked = false;
@@ -82,8 +116,8 @@ namespace FinalProject_CSC260_Steffen
 
         private void btnRemove_Click(object sender, EventArgs e)
         {
-            //Book selected = GetSelectedBook();
-            /*if (selected == null) return;
+            Book selected = GetSelectedBook();
+            if (selected == null) return;
 
             var result = MessageBox.Show($"Remove '{selected.Title}'?", "Confirm", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
 
@@ -93,29 +127,43 @@ namespace FinalProject_CSC260_Steffen
                 RefreshGrid(library.GetAllBooks());
                 UpdateStatistics();
             }
-*/        }
+        }
 
         private void btnEdit_Click(object sender, EventArgs e)
         {
-            //Book selected = GetSelectedBook();
-            //if (selected == null) return;
+            Book selected = GetSelectedBook();
+            if (selected == null) return;
 
-            //OPEN IN EDITBOOK FORM
+            EditBookForm editForm = new EditBookForm(selected);
+            editForm.ShowDialog();
+
+            if (editForm.WasRemoved)
+                library.RemoveBook(selected);
+
+            RefreshGrid(library.GetAllBooks());
+            UpdateStatistics();
+        }
+
+        //Double click row to edit
+        private void gvLibrary_CellDoubleClick(object sender, DataGridViewCellEventArgs e)
+        {
+            btnEdit_Click(sender, e);
+
         }
 
         //Genre or Subject
         private void cbType_SelectedIndexChanged(object sender, EventArgs e)
         {
-            
+            if (cbType.Text == "Fiction")
+                lblGenre.Text = "Genre:";
+            else
+                lblGenre.Text = "Subjet:";
         }
 
         //Only add rating if finished
         private void rbFinished_CheckedChanged(object sender, EventArgs e)
         {
-            if (rbFinished.Checked)
-                nudRating.Enabled = true;
-            else nudRating.Enabled = false;
+            nudRating.Enabled = rbFinished.Checked;
         }
-
     }
 }

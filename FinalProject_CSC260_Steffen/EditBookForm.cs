@@ -11,15 +11,18 @@ namespace FinalProject_CSC260_Steffen
 {
     public partial class EditBookForm : Form
     {
-        public EditBookForm()
+        public EditBookForm(Book selected)
         {
             InitializeComponent();
         }
         private Book bookToEdit;
-        /*public bool WasRemoved(Book book)
-        {
 
-        }*/
+        public bool WasRemoved { get; internal set; }
+
+        /*public bool WasRemoved(Book book)
+{
+
+}*/
 
 
 
