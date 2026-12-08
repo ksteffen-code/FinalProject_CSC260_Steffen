@@ -103,8 +103,15 @@ namespace FinalProject_CSC260_Steffen
         }
         private void btnRemove_Click(object sender, EventArgs e)
         {
-            //return books.Remove(book);
-            Close();
+            var result = MessageBox.Show($"Do you want to remove '{bookToEdit.Title}'?\n\nYou cannot undo this action.", "Confirm",
+                MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+
+            if (result == DialogResult.Yes)
+            {
+                WasRemoved = true;
+                Close();
+            }
+            
         }
 
         
