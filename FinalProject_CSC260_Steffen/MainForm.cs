@@ -132,7 +132,7 @@ namespace FinalProject_CSC260_Steffen
         {
             txtTitle.Clear();
             txtAuthor.Clear();
-            nudPageCount.Value = 1;
+            nudPageCount.Value = 0;
             cbType.SelectedIndex = -1;
             cbGenre.Text = "";
             rbFinished.Checked = false;

@@ -11,49 +11,72 @@ namespace FinalProject_CSC260_Steffen
 {
     public partial class EditBookForm : Form
     {
+        private Book bookToEdit;
+        public bool WasRemoved { get; private set; }
         public EditBookForm(Book selected)
         {
             InitializeComponent();
+            bookToEdit = selected;
         }
-        private Book bookToEdit;
 
-        public bool WasRemoved { get; internal set; }
+        private void EditBookForm_Load(object sender, EventArgs e)
+        {
+            //Update the placeholder text to book selected to edit
+            lblTitlePlaceholder.Text = bookToEdit.Title;
+            lblAuthorPlaceholder.Text = bookToEdit.Author;
 
-        /*public bool WasRemoved(Book book)
-{
+            //Fill in already provided information
+            txtTitle.Text = bookToEdit.Title;
+            txtAuthor.Text = bookToEdit.Author;
+            nudPageCount.Value = bookToEdit.PageCount;
 
-}*/
+            //Display genre or subject
+            if (bookToEdit is FictionBook)
+            {
+                lblGenre.Text = "Genre:";
+                cbGenre.Text = ((FictionBook)bookToEdit).Genre;
+            }
+            else
+            {
+                lblGenre.Text = "Subject:";
+                cbGenre.Text = ((NonFictionBook)bookToEdit).Subject;
+            }
 
+            //Status
+            if (bookToEdit.Status == ReadingStatus.Finished)
+                rbFinished.Checked = true;
+            else if (bookToEdit.Status == ReadingStatus.Reading)
+                rbReading.Checked = true;
+            else
+                rbTBR.Checked = true;
 
+            //Rating only when finished
+            if (bookToEdit.Rating > 0)
+                nudRating.Value = (decimal)bookToEdit.Rating;
+            else
+                nudRating.Value = 5;
+
+            //Adjust rating on/off when status changes
+            rbFinished.CheckedChanged += (s, ev) => nudRating.Enabled = rbFinished.Checked;
+
+        }
 
         private void btnUpdate_Click(object sender, EventArgs e)
         {
-
+            Close();
         }
 
         private void btnCancel_Click(object sender, EventArgs e)
         {
-
+            Close();
         }
 
         private void btnRemove_Click(object sender, EventArgs e)
         {
             //return books.Remove(book);
+            Close();
         }
 
-        private void EditBookForm_Load(object sender, EventArgs e)
-        {
-            lblTitlePlaceholder.Text = lblTitle.Text;
-            lblAuthorPlaceholder.Text = lblAuthor.Text;
 
-            //lblTitle.Text = ;
-            //lblAuthor.Text = ;
-            //nudPageCount.Value = ;
-            //cbType = ;
-            //cbGenre = ;
-            //grpStatus = ;
-            //nudRating = ;
-
-        }
     }
 }

@@ -209,6 +209,7 @@
             // nudPageCount
             // 
             nudPageCount.Location = new Point(192, 316);
+            nudPageCount.Maximum = new decimal(new int[] { 10000, 0, 0, 0 });
             nudPageCount.Name = "nudPageCount";
             nudPageCount.Size = new Size(264, 31);
             nudPageCount.TabIndex = 19;
@@ -244,7 +245,6 @@
             btnCancel.TabIndex = 25;
             btnCancel.Text = "Cancel";
             btnCancel.UseVisualStyleBackColor = true;
-
             // 
             // btnRemove
             // 
@@ -302,7 +302,7 @@
             Controls.Add(lblDateAdded);
             Controls.Add(lblTitlePlaceholder);
             Name = "EditBookForm";
-            Text = "S";
+            Text = "Edit Book";
             Load += EditBookForm_Load;
             grpStatus.ResumeLayout(false);
             grpStatus.PerformLayout();
