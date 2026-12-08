@@ -80,15 +80,15 @@ namespace FinalProject_CSC260_Steffen.Classes
 
         public int GetCountByStatus(ReadingStatus status)
         {
-            int bookStatusTotal = 0;
+            int count = 0;
 
             foreach (Book b in books)
             {
                 if (b.Status == status)
-                    bookStatusTotal++;
+                    count++;
             }
 
-            return bookStatusTotal;
+            return count;
         }
     }
 }

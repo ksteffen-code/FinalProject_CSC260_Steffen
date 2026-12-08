@@ -51,9 +51,9 @@ namespace FinalProject_CSC260_Steffen
 
         private void UpdateStatistics()
         {
-            txtTotalBooks.Text += library.GetTotalCount();
-            txtTBR.Text += library.GetCountByStatus(ReadingStatus.TBR);
-            txtAvgRating.Text += library.GetAverageRating().ToString("0.0");
+            txtTotalBooks.Text = library.GetTotalCount().ToString();
+            txtTBR.Text = library.GetCountByStatus(ReadingStatus.TBR).ToString();
+            txtAvgRating.Text = library.GetAverageRating().ToString("0.0").ToString();
         }
 
         private Book GetSelectedBook()
@@ -96,6 +96,33 @@ namespace FinalProject_CSC260_Steffen
 
         private void btnAdd_Click(object sender, EventArgs e)
         {
+            //Validate input
+            if (txtAuthor.Text == "" || txtTitle.Text == "" || cbType.SelectedIndex < 0)
+            {
+                MessageBox.Show("Please enter a title, author, and type");
+                return;
+            }
+
+            //Radio button status
+            ReadingStatus status = ReadingStatus.TBR;
+            if (rbFinished.Checked) status = ReadingStatus.Finished;
+            else if (rbReading.Checked) status = ReadingStatus.Reading;
+
+            //Only count rating if book is finished
+            double rating = 0;
+            if (rbFinished.Checked)
+                rating = (double)nudRating.Value;
+
+            int pages = (int)nudPageCount.Value;
+
+            Book book;
+            if (cbType.Text == "Fiction")
+                book = new FictionBook(txtTitle.Text, txtAuthor.Text, pages, status, rating, cbGenre.Text);
+            else
+                book = new NonFictionBook(txtTitle.Text, txtAuthor.Text, pages, status, rating, cbGenre.Text);
+
+            library.AddBook(book);
+
             RefreshGrid(library.GetAllBooks());
             UpdateStatistics();
             btnClear_Click(sender, e); //Clear form after added
@@ -157,7 +184,7 @@ namespace FinalProject_CSC260_Steffen
             if (cbType.Text == "Fiction")
                 lblGenre.Text = "Genre:";
             else
-                lblGenre.Text = "Subjet:";
+                lblGenre.Text = "Subject:";
         }
 
         //Only add rating if finished
