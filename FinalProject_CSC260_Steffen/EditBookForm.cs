@@ -60,9 +60,40 @@ namespace FinalProject_CSC260_Steffen
             rbFinished.CheckedChanged += (s, ev) => nudRating.Enabled = rbFinished.Checked;
 
         }
-
         private void btnUpdate_Click(object sender, EventArgs e)
         {
+            //Validate input
+            if (txtTitle.Text == "" || txtAuthor.Text == "")
+            {
+                MessageBox.Show("Please enter a title and author.");
+                return;
+            }
+
+            //Update changed text or values
+            bookToEdit.Title = txtTitle.Text;
+            bookToEdit.Author = txtAuthor.Text;
+            bookToEdit.PageCount = (int)nudPageCount.Value;
+
+            if ((bookToEdit is FictionBook))
+                ((FictionBook)bookToEdit).Genre = cbGenre.Text;
+            else
+                ((NonFictionBook)bookToEdit).Subject = cbGenre.Text;
+
+            if (rbFinished.Checked)
+            {
+                bookToEdit.Status = ReadingStatus.Finished;
+                bookToEdit.Rating = (double)nudRating.Value;
+            }
+            else 
+            {
+                if (rbReading.Checked)
+                    bookToEdit.Status = ReadingStatus.Reading;
+                else 
+                    bookToEdit.Status = ReadingStatus.TBR;
+
+                bookToEdit.Rating = 0;
+            }
+
             Close();
         }
 
@@ -70,13 +101,12 @@ namespace FinalProject_CSC260_Steffen
         {
             Close();
         }
-
         private void btnRemove_Click(object sender, EventArgs e)
         {
             //return books.Remove(book);
             Close();
         }
 
-
+        
     }
 }

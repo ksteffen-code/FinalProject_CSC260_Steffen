@@ -236,6 +236,7 @@
             btnUpdate.TabIndex = 24;
             btnUpdate.Text = "Update";
             btnUpdate.UseVisualStyleBackColor = true;
+            btnUpdate.Click += btnUpdate_Click;
             // 
             // btnCancel
             // 
@@ -245,6 +246,7 @@
             btnCancel.TabIndex = 25;
             btnCancel.Text = "Cancel";
             btnCancel.UseVisualStyleBackColor = true;
+            btnCancel.Click += btnCancel_Click;
             // 
             // btnRemove
             // 
@@ -259,7 +261,7 @@
             // dateTimePicker1
             // 
             dateTimePicker1.Enabled = false;
-            dateTimePicker1.Format = DateTimePickerFormat.Short;
+            dateTimePicker1.Format = DateTimePickerFormat.Custom;
             dateTimePicker1.Location = new Point(300, 148);
             dateTimePicker1.Name = "dateTimePicker1";
             dateTimePicker1.Size = new Size(156, 31);
