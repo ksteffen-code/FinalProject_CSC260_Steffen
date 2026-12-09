@@ -22,6 +22,8 @@ namespace FinalProject_CSC260_Steffen
             cbType.Items.Add("Fiction");
             cbType.Items.Add("Non-Fiction");
 
+            cbGenre.DropDownHeight = (cbGenre.ItemHeight * 4) + 2;
+
             cbStatusSearch.Items.Clear();
             cbStatusSearch.Items.Add("Finished");
             cbStatusSearch.Items.Add("Reading");
@@ -61,7 +63,7 @@ namespace FinalProject_CSC260_Steffen
             if (gvLibrary.CurrentRow == null)
                 return null;
 
-            return (Book)gvLibrary.CurrentRow.Tag;
+            return gvLibrary.CurrentRow.Tag as Book;
         }
 
         //Buttons
@@ -116,10 +118,15 @@ namespace FinalProject_CSC260_Steffen
             int pages = (int)nudPageCount.Value;
 
             Book book;
+
             if (cbType.Text == "Fiction")
+            {
                 book = new FictionBook(txtTitle.Text, txtAuthor.Text, pages, status, rating, cbGenre.Text);
+            }
             else
+            {
                 book = new NonFictionBook(txtTitle.Text, txtAuthor.Text, pages, status, rating, cbGenre.Text);
+            }
 
             library.AddBook(book);
 
@@ -134,6 +141,8 @@ namespace FinalProject_CSC260_Steffen
             txtAuthor.Clear();
             nudPageCount.Value = 0;
             cbType.SelectedIndex = -1;
+            lblGenre.Text = "Genre:";
+            cbGenre.Items.Clear();
             cbGenre.Text = "";
             rbFinished.Checked = false;
             rbReading.Checked = false;
@@ -146,7 +155,8 @@ namespace FinalProject_CSC260_Steffen
             Book selected = GetSelectedBook();
             if (selected == null) return;
 
-            var result = MessageBox.Show($"Remove '{selected.Title}'?", "Confirm", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+            var result = MessageBox.Show($"Do you want to remove '{selected.Title}'?\n\nYou cannot undo this action.", "Confirm",
+                MessageBoxButtons.YesNo, MessageBoxIcon.Question);
 
             if (result == DialogResult.Yes)
             {
@@ -181,16 +191,32 @@ namespace FinalProject_CSC260_Steffen
         //Genre or Subject
         private void cbType_SelectedIndexChanged(object sender, EventArgs e)
         {
+            cbGenre.Items.Clear();
+
             if (cbType.Text == "Fiction")
+            {
                 lblGenre.Text = "Genre:";
+                cbGenre.Items.AddRange(new string[] { "Fantasy", "Thriller", "Mystery", "Romance", "Historical Fiction", "Contemporary", "Science Fiction", "Action & Adventure" });
+            }
             else
+            {
                 lblGenre.Text = "Subject:";
+                cbGenre.Items.AddRange(new string[] { "Travel", "Memoir/Autobiogray", "Biography", "History", "Mythology", "Science", "Home & Garden", "Food, Crafts & Hobbies" });
+            }
         }
 
         //Only add rating if finished
         private void rbFinished_CheckedChanged(object sender, EventArgs e)
         {
             nudRating.Enabled = rbFinished.Checked;
+        }
+
+        private void cbGenre_Click(object sender, EventArgs e)
+        {
+            if (cbType.Text == "")
+            {
+                MessageBox.Show("Please select your book type first");
+            }
         }
     }
 }

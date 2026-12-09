@@ -168,9 +168,12 @@
             // 
             cbGenre.FormattingEnabled = true;
             cbGenre.Location = new Point(584, 388);
+            cbGenre.MaxDropDownItems = 4;
             cbGenre.Name = "cbGenre";
             cbGenre.Size = new Size(154, 33);
+            cbGenre.Sorted = true;
             cbGenre.TabIndex = 11;
+            cbGenre.Click += cbGenre_Click;
             // 
             // rbFinished
             // 
