@@ -196,11 +196,13 @@ namespace FinalProject_CSC260_Steffen
             if (cbType.Text == "Fiction")
             {
                 lblGenre.Text = "Genre:";
+                cbGenre.Text = "";
                 cbGenre.Items.AddRange(new string[] { "Fantasy", "Thriller", "Mystery", "Romance", "Historical Fiction", "Contemporary", "Science Fiction", "Action & Adventure" });
             }
             else
             {
                 lblGenre.Text = "Subject:";
+                cbGenre.Text = "";
                 cbGenre.Items.AddRange(new string[] { "Travel", "Memoir/Autobiogray", "Biography", "History", "Mythology", "Science", "Home & Garden", "Food, Crafts & Hobbies" });
             }
         }
