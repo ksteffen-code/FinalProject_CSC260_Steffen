@@ -52,90 +52,100 @@
             btnRemove = new Button();
             dateTimePicker1 = new DateTimePicker();
             lblAuthorPlaceholder = new Label();
+            panel1 = new Panel();
             grpStatus.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)nudRating).BeginInit();
             ((System.ComponentModel.ISupportInitialize)nudPageCount).BeginInit();
+            panel1.SuspendLayout();
             SuspendLayout();
             // 
             // lblTitlePlaceholder
             // 
             lblTitlePlaceholder.AutoSize = true;
-            lblTitlePlaceholder.Font = new Font("Bookman Old Style", 20F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            lblTitlePlaceholder.Location = new Point(52, 23);
+            lblTitlePlaceholder.Font = new Font("Segoe UI", 20F);
+            lblTitlePlaceholder.Location = new Point(57, 31);
             lblTitlePlaceholder.Name = "lblTitlePlaceholder";
-            lblTitlePlaceholder.Size = new Size(343, 45);
+            lblTitlePlaceholder.Size = new Size(316, 54);
             lblTitlePlaceholder.TabIndex = 0;
             lblTitlePlaceholder.Text = "Title Placeholder";
             // 
             // lblDateAdded
             // 
             lblDateAdded.AutoSize = true;
-            lblDateAdded.Location = new Point(60, 153);
+            lblDateAdded.Font = new Font("Segoe UI", 12F);
+            lblDateAdded.Location = new Point(548, 40);
             lblDateAdded.Name = "lblDateAdded";
-            lblDateAdded.Size = new Size(112, 25);
+            lblDateAdded.Size = new Size(146, 32);
             lblDateAdded.TabIndex = 1;
             lblDateAdded.Text = "Date Added:";
             // 
             // lblTitle
             // 
             lblTitle.AutoSize = true;
-            lblTitle.Location = new Point(121, 232);
+            lblTitle.Font = new Font("Segoe UI", 12F);
+            lblTitle.Location = new Point(120, 40);
             lblTitle.Name = "lblTitle";
-            lblTitle.Size = new Size(48, 25);
+            lblTitle.Size = new Size(65, 32);
             lblTitle.TabIndex = 2;
             lblTitle.Text = "Title:";
             // 
             // lblAuthor
             // 
             lblAuthor.AutoSize = true;
-            lblAuthor.Location = new Point(98, 274);
+            lblAuthor.Font = new Font("Segoe UI", 12F);
+            lblAuthor.Location = new Point(97, 87);
             lblAuthor.Name = "lblAuthor";
-            lblAuthor.Size = new Size(71, 25);
+            lblAuthor.Size = new Size(92, 32);
             lblAuthor.TabIndex = 3;
             lblAuthor.Text = "Author:";
             // 
             // lblRating
             // 
             lblRating.AutoSize = true;
-            lblRating.Location = new Point(105, 559);
+            lblRating.Font = new Font("Segoe UI", 12F);
+            lblRating.Location = new Point(97, 434);
             lblRating.Name = "lblRating";
-            lblRating.Size = new Size(67, 25);
+            lblRating.Size = new Size(87, 32);
             lblRating.TabIndex = 11;
             lblRating.Text = "Rating:";
             // 
             // lblStatus
             // 
             lblStatus.AutoSize = true;
-            lblStatus.Location = new Point(105, 444);
+            lblStatus.Font = new Font("Segoe UI", 12F);
+            lblStatus.Location = new Point(97, 310);
             lblStatus.Name = "lblStatus";
-            lblStatus.Size = new Size(64, 25);
+            lblStatus.Size = new Size(83, 32);
             lblStatus.TabIndex = 10;
             lblStatus.Text = "Status:";
             // 
             // lblGenre
             // 
             lblGenre.AutoSize = true;
-            lblGenre.Location = new Point(107, 401);
+            lblGenre.Font = new Font("Segoe UI", 12F);
+            lblGenre.Location = new Point(106, 251);
             lblGenre.Name = "lblGenre";
-            lblGenre.Size = new Size(62, 25);
+            lblGenre.Size = new Size(83, 32);
             lblGenre.TabIndex = 9;
             lblGenre.Text = "Genre:";
             // 
             // lblType
             // 
             lblType.AutoSize = true;
-            lblType.Location = new Point(116, 358);
+            lblType.Font = new Font("Segoe UI", 12F);
+            lblType.Location = new Point(115, 194);
             lblType.Name = "lblType";
-            lblType.Size = new Size(53, 25);
+            lblType.Size = new Size(70, 32);
             lblType.TabIndex = 8;
             lblType.Text = "Type:";
             // 
             // lblPageCount
             // 
             lblPageCount.AutoSize = true;
-            lblPageCount.Location = new Point(62, 318);
+            lblPageCount.Font = new Font("Segoe UI", 12F);
+            lblPageCount.Location = new Point(61, 141);
             lblPageCount.Name = "lblPageCount";
-            lblPageCount.Size = new Size(107, 25);
+            lblPageCount.Size = new Size(142, 32);
             lblPageCount.TabIndex = 7;
             lblPageCount.Text = "Page Count:";
             // 
@@ -144,18 +154,19 @@
             grpStatus.Controls.Add(rbReading);
             grpStatus.Controls.Add(rbTBR);
             grpStatus.Controls.Add(rbFinished);
-            grpStatus.Location = new Point(192, 431);
+            grpStatus.Location = new Point(217, 298);
             grpStatus.Name = "grpStatus";
-            grpStatus.Size = new Size(264, 116);
+            grpStatus.Size = new Size(381, 116);
             grpStatus.TabIndex = 23;
             grpStatus.TabStop = false;
             // 
             // rbReading
             // 
             rbReading.AutoSize = true;
+            rbReading.Font = new Font("Segoe UI", 12F);
             rbReading.Location = new Point(13, 44);
             rbReading.Name = "rbReading";
-            rbReading.Size = new Size(101, 29);
+            rbReading.Size = new Size(125, 36);
             rbReading.TabIndex = 14;
             rbReading.TabStop = true;
             rbReading.Text = "Reading";
@@ -164,9 +175,10 @@
             // rbTBR
             // 
             rbTBR.AutoSize = true;
+            rbTBR.Font = new Font("Segoe UI", 12F);
             rbTBR.Location = new Point(13, 9);
             rbTBR.Name = "rbTBR";
-            rbTBR.Size = new Size(67, 29);
+            rbTBR.Size = new Size(80, 36);
             rbTBR.TabIndex = 13;
             rbTBR.TabStop = true;
             rbTBR.Text = "TBR";
@@ -175,9 +187,10 @@
             // rbFinished
             // 
             rbFinished.AutoSize = true;
+            rbFinished.Font = new Font("Segoe UI", 12F);
             rbFinished.Location = new Point(13, 79);
             rbFinished.Name = "rbFinished";
-            rbFinished.Size = new Size(102, 29);
+            rbFinished.Size = new Size(128, 36);
             rbFinished.TabIndex = 12;
             rbFinished.TabStop = true;
             rbFinished.Text = "Finished";
@@ -185,54 +198,61 @@
             // 
             // nudRating
             // 
-            nudRating.Location = new Point(192, 556);
+            nudRating.Font = new Font("Segoe UI", 12F);
+            nudRating.Location = new Point(217, 432);
             nudRating.Name = "nudRating";
-            nudRating.Size = new Size(264, 31);
+            nudRating.Size = new Size(381, 39);
             nudRating.TabIndex = 22;
             // 
             // cbGenre
             // 
+            cbGenre.Font = new Font("Segoe UI", 12F);
             cbGenre.FormattingEnabled = true;
-            cbGenre.Location = new Point(192, 398);
+            cbGenre.Location = new Point(224, 249);
             cbGenre.Name = "cbGenre";
-            cbGenre.Size = new Size(264, 33);
+            cbGenre.Size = new Size(381, 40);
             cbGenre.TabIndex = 21;
             // 
             // cbType
             // 
+            cbType.Font = new Font("Segoe UI", 12F);
             cbType.FormattingEnabled = true;
-            cbType.Location = new Point(192, 355);
+            cbType.Location = new Point(224, 192);
             cbType.Name = "cbType";
-            cbType.Size = new Size(264, 33);
+            cbType.Size = new Size(381, 40);
             cbType.TabIndex = 20;
             // 
             // nudPageCount
             // 
-            nudPageCount.Location = new Point(192, 316);
+            nudPageCount.Font = new Font("Segoe UI", 12F);
+            nudPageCount.Location = new Point(224, 140);
             nudPageCount.Maximum = new decimal(new int[] { 10000, 0, 0, 0 });
             nudPageCount.Name = "nudPageCount";
-            nudPageCount.Size = new Size(264, 31);
+            nudPageCount.Size = new Size(381, 39);
             nudPageCount.TabIndex = 19;
             // 
             // txtAuthor
             // 
-            txtAuthor.Location = new Point(192, 274);
+            txtAuthor.Font = new Font("Segoe UI", 12F);
+            txtAuthor.Location = new Point(224, 88);
             txtAuthor.Name = "txtAuthor";
-            txtAuthor.Size = new Size(264, 31);
+            txtAuthor.Size = new Size(381, 39);
             txtAuthor.TabIndex = 18;
             // 
             // txtTitle
             // 
-            txtTitle.Location = new Point(192, 232);
+            txtTitle.Font = new Font("Segoe UI", 12F);
+            txtTitle.Location = new Point(224, 36);
             txtTitle.Name = "txtTitle";
-            txtTitle.Size = new Size(264, 31);
+            txtTitle.Size = new Size(381, 39);
             txtTitle.TabIndex = 17;
             // 
             // btnUpdate
             // 
-            btnUpdate.Location = new Point(64, 618);
+            btnUpdate.Font = new Font("Segoe UI", 12F);
+            btnUpdate.Location = new Point(137, 499);
             btnUpdate.Name = "btnUpdate";
-            btnUpdate.Size = new Size(112, 34);
+            btnUpdate.Size = new Size(131, 46);
             btnUpdate.TabIndex = 24;
             btnUpdate.Text = "Update";
             btnUpdate.UseVisualStyleBackColor = true;
@@ -240,9 +260,10 @@
             // 
             // btnCancel
             // 
-            btnCancel.Location = new Point(196, 618);
+            btnCancel.Font = new Font("Segoe UI", 12F);
+            btnCancel.Location = new Point(274, 499);
             btnCancel.Name = "btnCancel";
-            btnCancel.Size = new Size(112, 34);
+            btnCancel.Size = new Size(131, 46);
             btnCancel.TabIndex = 25;
             btnCancel.Text = "Cancel";
             btnCancel.UseVisualStyleBackColor = true;
@@ -250,9 +271,10 @@
             // 
             // btnRemove
             // 
-            btnRemove.Location = new Point(324, 618);
+            btnRemove.Font = new Font("Segoe UI", 12F);
+            btnRemove.Location = new Point(411, 499);
             btnRemove.Name = "btnRemove";
-            btnRemove.Size = new Size(112, 34);
+            btnRemove.Size = new Size(131, 46);
             btnRemove.TabIndex = 26;
             btnRemove.Text = "Remove";
             btnRemove.UseVisualStyleBackColor = true;
@@ -261,55 +283,69 @@
             // dateTimePicker1
             // 
             dateTimePicker1.Enabled = false;
+            dateTimePicker1.Font = new Font("Segoe UI", 12F);
             dateTimePicker1.Format = DateTimePickerFormat.Custom;
-            dateTimePicker1.Location = new Point(300, 148);
+            dateTimePicker1.Location = new Point(548, 87);
             dateTimePicker1.Name = "dateTimePicker1";
-            dateTimePicker1.Size = new Size(156, 31);
+            dateTimePicker1.Size = new Size(169, 39);
             dateTimePicker1.TabIndex = 27;
             // 
             // lblAuthorPlaceholder
             // 
             lblAuthorPlaceholder.AutoSize = true;
-            lblAuthorPlaceholder.Font = new Font("Bookman Old Style", 14F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            lblAuthorPlaceholder.Location = new Point(57, 85);
+            lblAuthorPlaceholder.Font = new Font("Segoe UI", 12F);
+            lblAuthorPlaceholder.Location = new Point(61, 90);
             lblAuthorPlaceholder.Name = "lblAuthorPlaceholder";
-            lblAuthorPlaceholder.Size = new Size(274, 33);
+            lblAuthorPlaceholder.Size = new Size(218, 32);
             lblAuthorPlaceholder.TabIndex = 28;
             lblAuthorPlaceholder.Text = "Author Placeholder";
+            // 
+            // panel1
+            // 
+            panel1.BackColor = Color.FromArgb(246, 242, 234);
+            panel1.Controls.Add(cbType);
+            panel1.Controls.Add(lblTitle);
+            panel1.Controls.Add(btnRemove);
+            panel1.Controls.Add(lblAuthor);
+            panel1.Controls.Add(btnCancel);
+            panel1.Controls.Add(lblPageCount);
+            panel1.Controls.Add(btnUpdate);
+            panel1.Controls.Add(lblType);
+            panel1.Controls.Add(grpStatus);
+            panel1.Controls.Add(lblGenre);
+            panel1.Controls.Add(nudRating);
+            panel1.Controls.Add(lblStatus);
+            panel1.Controls.Add(cbGenre);
+            panel1.Controls.Add(lblRating);
+            panel1.Controls.Add(txtTitle);
+            panel1.Controls.Add(nudPageCount);
+            panel1.Controls.Add(txtAuthor);
+            panel1.Location = new Point(57, 148);
+            panel1.Name = "panel1";
+            panel1.Size = new Size(660, 580);
+            panel1.TabIndex = 29;
             // 
             // EditBookForm
             // 
             AutoScaleDimensions = new SizeF(10F, 25F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(526, 707);
+            BackColor = Color.FromArgb(246, 242, 234);
+            ClientSize = new Size(790, 768);
             Controls.Add(lblAuthorPlaceholder);
             Controls.Add(dateTimePicker1);
-            Controls.Add(btnRemove);
-            Controls.Add(btnCancel);
-            Controls.Add(btnUpdate);
-            Controls.Add(grpStatus);
-            Controls.Add(nudRating);
-            Controls.Add(cbGenre);
-            Controls.Add(cbType);
-            Controls.Add(nudPageCount);
-            Controls.Add(txtAuthor);
-            Controls.Add(txtTitle);
-            Controls.Add(lblRating);
-            Controls.Add(lblStatus);
-            Controls.Add(lblGenre);
-            Controls.Add(lblType);
-            Controls.Add(lblPageCount);
-            Controls.Add(lblAuthor);
-            Controls.Add(lblTitle);
             Controls.Add(lblDateAdded);
             Controls.Add(lblTitlePlaceholder);
+            Controls.Add(panel1);
             Name = "EditBookForm";
+            StartPosition = FormStartPosition.CenterScreen;
             Text = "Edit Book";
             Load += EditBookForm_Load;
             grpStatus.ResumeLayout(false);
             grpStatus.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)nudRating).EndInit();
             ((System.ComponentModel.ISupportInitialize)nudPageCount).EndInit();
+            panel1.ResumeLayout(false);
+            panel1.PerformLayout();
             ResumeLayout(false);
             PerformLayout();
         }
@@ -340,5 +376,6 @@
         private Button btnRemove;
         private DateTimePicker dateTimePicker1;
         private Label lblAuthorPlaceholder;
+        private Panel panel1;
     }
 }
