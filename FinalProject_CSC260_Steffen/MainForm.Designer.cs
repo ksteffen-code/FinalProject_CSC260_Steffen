@@ -64,6 +64,7 @@
             btnClearSearch = new Button();
             btnSearch = new Button();
             splitContainer1 = new SplitContainer();
+            panel1 = new Panel();
             ((System.ComponentModel.ISupportInitialize)nudPageCount).BeginInit();
             ((System.ComponentModel.ISupportInitialize)nudRating).BeginInit();
             grpStatus.SuspendLayout();
@@ -238,11 +239,12 @@
             // 
             // txtTotalBooks
             // 
+            txtTotalBooks.BackColor = Color.FromArgb(216, 224, 208);
             txtTotalBooks.BorderStyle = BorderStyle.None;
             txtTotalBooks.Enabled = false;
             txtTotalBooks.Font = new Font("Segoe UI", 12F);
             txtTotalBooks.ForeColor = Color.Black;
-            txtTotalBooks.Location = new Point(167, 36);
+            txtTotalBooks.Location = new Point(167, 62);
             txtTotalBooks.Name = "txtTotalBooks";
             txtTotalBooks.ReadOnly = true;
             txtTotalBooks.Size = new Size(133, 32);
@@ -251,11 +253,12 @@
             // 
             // txtTBR
             // 
+            txtTBR.BackColor = Color.FromArgb(216, 224, 208);
             txtTBR.BorderStyle = BorderStyle.None;
             txtTBR.Enabled = false;
             txtTBR.Font = new Font("Segoe UI", 12F);
             txtTBR.ForeColor = Color.Black;
-            txtTBR.Location = new Point(596, 36);
+            txtTBR.Location = new Point(596, 62);
             txtTBR.Name = "txtTBR";
             txtTBR.ReadOnly = true;
             txtTBR.Size = new Size(133, 32);
@@ -264,11 +267,12 @@
             // 
             // txtAvgRating
             // 
+            txtAvgRating.BackColor = Color.FromArgb(216, 224, 208);
             txtAvgRating.BorderStyle = BorderStyle.None;
             txtAvgRating.Enabled = false;
             txtAvgRating.Font = new Font("Segoe UI", 12F);
             txtAvgRating.ForeColor = Color.Black;
-            txtAvgRating.Location = new Point(947, 36);
+            txtAvgRating.Location = new Point(947, 62);
             txtAvgRating.Name = "txtAvgRating";
             txtAvgRating.ReadOnly = true;
             txtAvgRating.Size = new Size(133, 32);
@@ -278,8 +282,9 @@
             // lblTotalBooks
             // 
             lblTotalBooks.AutoSize = true;
+            lblTotalBooks.BackColor = Color.FromArgb(216, 224, 208);
             lblTotalBooks.Font = new Font("Segoe UI", 12F);
-            lblTotalBooks.Location = new Point(315, 36);
+            lblTotalBooks.Location = new Point(315, 60);
             lblTotalBooks.Name = "lblTotalBooks";
             lblTotalBooks.Size = new Size(136, 32);
             lblTotalBooks.TabIndex = 20;
@@ -288,8 +293,9 @@
             // lblTBR
             // 
             lblTBR.AutoSize = true;
+            lblTBR.BackColor = Color.FromArgb(216, 224, 208);
             lblTBR.Font = new Font("Segoe UI", 12F);
-            lblTBR.Location = new Point(742, 36);
+            lblTBR.Location = new Point(742, 61);
             lblTBR.Name = "lblTBR";
             lblTBR.Size = new Size(55, 32);
             lblTBR.TabIndex = 21;
@@ -298,8 +304,9 @@
             // lblAverageRating
             // 
             lblAverageRating.AutoSize = true;
+            lblAverageRating.BackColor = Color.FromArgb(216, 224, 208);
             lblAverageRating.Font = new Font("Segoe UI", 12F);
-            lblAverageRating.Location = new Point(1094, 36);
+            lblAverageRating.Location = new Point(1094, 61);
             lblAverageRating.Name = "lblAverageRating";
             lblAverageRating.Size = new Size(176, 32);
             lblAverageRating.TabIndex = 22;
@@ -318,6 +325,7 @@
             gvLibrary.ReadOnly = true;
             gvLibrary.RowHeadersVisible = false;
             gvLibrary.RowHeadersWidth = 62;
+            gvLibrary.ScrollBars = ScrollBars.Horizontal;
             gvLibrary.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             gvLibrary.Size = new Size(709, 360);
             gvLibrary.TabIndex = 23;
@@ -416,22 +424,25 @@
             // 
             // btnSearch
             // 
+            btnSearch.BackColor = SystemColors.ControlLightLight;
             btnSearch.Location = new Point(521, 33);
             btnSearch.Name = "btnSearch";
             btnSearch.Size = new Size(112, 34);
             btnSearch.TabIndex = 31;
             btnSearch.Text = "Search";
+            btnSearch.UseVisualStyleBackColor = false;
             btnSearch.Click += btnSearch_Click;
             // 
             // splitContainer1
             // 
             splitContainer1.BorderStyle = BorderStyle.FixedSingle;
             splitContainer1.IsSplitterFixed = true;
-            splitContainer1.Location = new Point(59, 110);
+            splitContainer1.Location = new Point(59, 147);
             splitContainer1.Name = "splitContainer1";
             // 
             // splitContainer1.Panel1
             // 
+            splitContainer1.Panel1.BackColor = Color.FromArgb(246, 242, 234);
             splitContainer1.Panel1.Controls.Add(btnSearch);
             splitContainer1.Panel1.Controls.Add(gvLibrary);
             splitContainer1.Panel1.Controls.Add(btnClearSearch);
@@ -442,6 +453,7 @@
             // 
             // splitContainer1.Panel2
             // 
+            splitContainer1.Panel2.BackColor = Color.FromArgb(246, 242, 234);
             splitContainer1.Panel2.Controls.Add(cbGenre);
             splitContainer1.Panel2.Controls.Add(lblTitle);
             splitContainer1.Panel2.Controls.Add(lblAuthor);
@@ -459,22 +471,32 @@
             splitContainer1.Panel2.Controls.Add(nudRating);
             splitContainer1.Panel2.Controls.Add(grpStatus);
             splitContainer1.Size = new Size(1328, 541);
-            splitContainer1.SplitterDistance = 788;
+            splitContainer1.SplitterDistance = 800;
             splitContainer1.SplitterWidth = 50;
             splitContainer1.TabIndex = 32;
+            // 
+            // panel1
+            // 
+            panel1.BackColor = Color.FromArgb(216, 224, 208);
+            panel1.Location = new Point(59, 52);
+            panel1.Name = "panel1";
+            panel1.Size = new Size(1328, 52);
+            panel1.TabIndex = 33;
             // 
             // MainForm
             // 
             AutoScaleDimensions = new SizeF(10F, 25F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(1436, 685);
+            BackColor = Color.FromArgb(235, 227, 216);
+            ClientSize = new Size(1436, 740);
             Controls.Add(lblAverageRating);
             Controls.Add(lblTBR);
             Controls.Add(lblTotalBooks);
-            Controls.Add(txtAvgRating);
             Controls.Add(txtTBR);
             Controls.Add(txtTotalBooks);
             Controls.Add(splitContainer1);
+            Controls.Add(txtAvgRating);
+            Controls.Add(panel1);
             Name = "MainForm";
             StartPosition = FormStartPosition.CenterScreen;
             Text = "My Library";
@@ -533,5 +555,6 @@
         private DataGridViewTextBoxColumn colAuthor;
         private DataGridViewTextBoxColumn colStatus;
         private SplitContainer splitContainer1;
+        private Panel panel1;
     }
 }
