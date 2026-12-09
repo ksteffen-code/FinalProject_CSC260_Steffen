@@ -66,7 +66,9 @@ namespace FinalProject_CSC260_Steffen
             return gvLibrary.CurrentRow.Tag as Book;
         }
 
-        //Buttons
+        /* ---- Buttons ---- */
+
+        //Search through library
         private void btnSearch_Click(object sender, EventArgs e)
         {
             List<Book> results = library.FindBooks(txtTitleOrAuthorSearch.Text);
@@ -88,6 +90,7 @@ namespace FinalProject_CSC260_Steffen
             RefreshGrid(results);
         }
 
+        //Clear search of library
         private void btnClearSearch_Click(object sender, EventArgs e)
         {
             cbStatusSearch.SelectedIndex = -1;
@@ -135,6 +138,7 @@ namespace FinalProject_CSC260_Steffen
             btnClear_Click(sender, e); //Clear form after added
         }
 
+        //Clear adding book form
         private void btnClear_Click(object sender, EventArgs e)
         {
             txtTitle.Clear();
@@ -150,26 +154,15 @@ namespace FinalProject_CSC260_Steffen
             nudRating.Value = 5;
         }
 
-        private void btnRemove_Click(object sender, EventArgs e)
-        {
-            Book selected = GetSelectedBook();
-            if (selected == null) return;
-
-            var result = MessageBox.Show($"Do you want to remove '{selected.Title}'?\n\nYou cannot undo this action.", "Confirm",
-                MessageBoxButtons.YesNo, MessageBoxIcon.Question);
-
-            if (result == DialogResult.Yes)
-            {
-                library.RemoveBook(selected);
-                RefreshGrid(library.GetAllBooks());
-                UpdateStatistics();
-            }
-        }
-
+        //Edit the selected book
         private void btnEdit_Click(object sender, EventArgs e)
         {
             Book selected = GetSelectedBook();
-            if (selected == null) return;
+            if (selected == null)
+            {
+                MessageBox.Show("Please select a book to edit.");
+                return;
+            }
 
             EditBookForm editForm = new EditBookForm(selected);
             editForm.ShowDialog();
@@ -185,7 +178,23 @@ namespace FinalProject_CSC260_Steffen
         private void gvLibrary_CellDoubleClick(object sender, DataGridViewCellEventArgs e)
         {
             btnEdit_Click(sender, e);
+        }
 
+        //Remove book from library
+        private void btnRemove_Click(object sender, EventArgs e)
+        {
+            Book selected = GetSelectedBook();
+            if (selected == null) return;
+
+            var result = MessageBox.Show($"Do you want to remove '{selected.Title}'?\n\nYou cannot undo this action.", "Confirm",
+                MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+
+            if (result == DialogResult.Yes)
+            {
+                library.RemoveBook(selected);
+                RefreshGrid(library.GetAllBooks());
+                UpdateStatistics();
+            }
         }
 
         //Genre or Subject
@@ -213,6 +222,7 @@ namespace FinalProject_CSC260_Steffen
             nudRating.Enabled = rbFinished.Checked;
         }
 
+        //Ensure type is selected before being able to select genre/subject
         private void cbGenre_Click(object sender, EventArgs e)
         {
             if (cbType.Text == "")
