@@ -71,11 +71,15 @@ namespace FinalProject_CSC260_Steffen
         //Search through library
         private void btnSearch_Click(object sender, EventArgs e)
         {
+            //Books matching title or author
             List<Book> results = library.FindBooks(txtTitleOrAuthorSearch.Text);
 
+            //Status search
             if (cbStatusSearch.SelectedIndex >= 0)
             {
                 ReadingStatus status = (ReadingStatus)cbStatusSearch.SelectedIndex;
+                List<Book> statusMatches = library.FindBooks(status);
+
                 List<Book> filtered = new List<Book>();
 
                 foreach (Book b in results)
