@@ -120,7 +120,7 @@
             // 
             lblGenre.AutoSize = true;
             lblGenre.Font = new Font("Segoe UI", 12F);
-            lblGenre.Location = new Point(91, 235);
+            lblGenre.Location = new Point(86, 235);
             lblGenre.Name = "lblGenre";
             lblGenre.Size = new Size(83, 32);
             lblGenre.TabIndex = 4;
@@ -170,6 +170,7 @@
             nudPageCount.Name = "nudPageCount";
             nudPageCount.Size = new Size(347, 39);
             nudPageCount.TabIndex = 9;
+            nudPageCount.TextAlign = HorizontalAlignment.Right;
             // 
             // cbType
             // 
@@ -238,6 +239,7 @@
             nudRating.Name = "nudRating";
             nudRating.Size = new Size(349, 39);
             nudRating.TabIndex = 15;
+            nudRating.TextAlign = HorizontalAlignment.Right;
             nudRating.Value = new decimal(new int[] { 5, 0, 0, 0 });
             // 
             // grpStatus
@@ -460,6 +462,7 @@
             // splitContainer1
             // 
             splitContainer1.BorderStyle = BorderStyle.FixedSingle;
+            splitContainer1.IsSplitterFixed = true;
             splitContainer1.Location = new Point(59, 147);
             splitContainer1.Name = "splitContainer1";
             // 

@@ -101,11 +101,26 @@ namespace FinalProject_CSC260_Steffen
 
         private void btnAdd_Click(object sender, EventArgs e)
         {
-            //Validate input
-            if (txtAuthor.Text == "" || txtTitle.Text == "" || cbType.SelectedIndex < 0)
+            //Validate input -- all information put in
+            if (txtAuthor.Text == "" || txtTitle.Text == "" || cbType.SelectedIndex < 0 || cbGenre.Text == "" || nudPageCount.Value == 0 || (!rbFinished.Checked && !rbReading.Checked && !rbTBR.Checked))
             {
-                MessageBox.Show("Please enter a title, author, and type");
+                MessageBox.Show("Please enter all information");
                 return;
+            }
+
+            //Not a duplicate
+            foreach (Book b in library.GetAllBooks())
+            {
+                if(b.Title.ToLower() == txtTitle.Text.ToLower() && 
+                   b.Author.ToLower() == txtAuthor.Text.ToLower())
+                {
+                    DialogResult result = MessageBox.Show("This book is already in your library. Do you want to add again?", "Confirm", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+                    
+                    if (result == DialogResult.No)
+                        return;
+
+                    break;
+                }
             }
 
             //Radio button status
