@@ -6,14 +6,17 @@ namespace FinalProject_CSC260_Steffen.Classes
 {
     public abstract class Book
     {
+        //Only changed through Rating property
         private double _rating;
 
+        //Information shared by every book
         public string Title { get; set;  }
         public string Author { get; set; }
         public int PageCount { get; set; }
         public DateTime DateAdded { get; set; }
         public ReadingStatus Status { get; set; }
 
+        //Throw error if rating is not between 0 and 5
         public double Rating
         {
             get { return _rating; }
@@ -25,6 +28,7 @@ namespace FinalProject_CSC260_Steffen.Classes
             }
         }
 
+        //Constructor - set information shared
         protected Book(string title, string author, int pageCount, ReadingStatus status, double rating)
         {
             Title = title;
@@ -32,9 +36,10 @@ namespace FinalProject_CSC260_Steffen.Classes
             PageCount = pageCount;
             Status = status;
             Rating = rating;
-            DateAdded = DateTime.Now;
+            DateAdded = DateTime.Now; //Set when book is created
         }
 
+        //Polymorphism - subclass write own version
         public abstract string GetDetails();
         public abstract string GetTypeLabel();
 
