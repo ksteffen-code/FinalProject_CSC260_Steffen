@@ -23,9 +23,10 @@ namespace FinalProject_CSC260_Steffen
 
         private void EditBookForm_Load(object sender, EventArgs e)
         {
-            //Update the placeholder text to book selected to edit
+            //Update the placeholder text to book selected to edit and date added
             lblTitlePlaceholder.Text = bookToEdit.Title;
             lblAuthorPlaceholder.Text = bookToEdit.Author;
+            lblAddedDate.Text = bookToEdit.DateAdded.ToShortDateString();
 
             //Fill in already provided information
             txtTitle.Text = bookToEdit.Title;

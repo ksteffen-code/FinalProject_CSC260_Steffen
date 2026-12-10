@@ -50,9 +50,9 @@
             btnUpdate = new Button();
             btnCancel = new Button();
             btnRemove = new Button();
-            dtpAddedDate = new DateTimePicker();
             lblAuthorPlaceholder = new Label();
             panel1 = new Panel();
+            lblAddedDate = new Label();
             grpStatus.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)nudRating).BeginInit();
             ((System.ComponentModel.ISupportInitialize)nudPageCount).BeginInit();
@@ -285,17 +285,6 @@
             btnRemove.UseVisualStyleBackColor = true;
             btnRemove.Click += btnRemove_Click;
             // 
-            // dtpAddedDate
-            // 
-            dtpAddedDate.Enabled = false;
-            dtpAddedDate.Font = new Font("Segoe UI", 12F);
-            dtpAddedDate.Format = DateTimePickerFormat.Custom;
-            dtpAddedDate.Location = new Point(548, 87);
-            dtpAddedDate.Name = "dtpAddedDate";
-            dtpAddedDate.Size = new Size(169, 39);
-            dtpAddedDate.TabIndex = 27;
-            dtpAddedDate.TabStop = false;
-            // 
             // lblAuthorPlaceholder
             // 
             lblAuthorPlaceholder.AutoSize = true;
@@ -331,14 +320,24 @@
             panel1.Size = new Size(660, 580);
             panel1.TabIndex = 29;
             // 
+            // lblAddedDate
+            // 
+            lblAddedDate.AutoSize = true;
+            lblAddedDate.Font = new Font("Segoe UI", 12F);
+            lblAddedDate.Location = new Point(548, 90);
+            lblAddedDate.Name = "lblAddedDate";
+            lblAddedDate.Size = new Size(64, 32);
+            lblAddedDate.TabIndex = 30;
+            lblAddedDate.Text = "Date";
+            // 
             // EditBookForm
             // 
             AutoScaleDimensions = new SizeF(10F, 25F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.FromArgb(246, 242, 234);
             ClientSize = new Size(790, 768);
+            Controls.Add(lblAddedDate);
             Controls.Add(lblAuthorPlaceholder);
-            Controls.Add(dtpAddedDate);
             Controls.Add(lblDateAdded);
             Controls.Add(lblTitlePlaceholder);
             Controls.Add(panel1);
@@ -380,8 +379,8 @@
         private Button btnUpdate;
         private Button btnCancel;
         private Button btnRemove;
-        private DateTimePicker dtpAddedDate;
         private Label lblAuthorPlaceholder;
         private Panel panel1;
+        private Label lblAddedDate;
     }
 }
