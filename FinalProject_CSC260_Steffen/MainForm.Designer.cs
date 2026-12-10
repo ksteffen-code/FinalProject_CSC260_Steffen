@@ -63,17 +63,17 @@
             cbStatusSearch = new ComboBox();
             btnClearSearch = new Button();
             btnSearch = new Button();
-            splitContainer1 = new SplitContainer();
-            panel1 = new Panel();
+            splFormMain = new SplitContainer();
+            pnlStatsBar = new Panel();
             ((System.ComponentModel.ISupportInitialize)nudPageCount).BeginInit();
             ((System.ComponentModel.ISupportInitialize)nudRating).BeginInit();
             grpStatus.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)gvLibrary).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)splitContainer1).BeginInit();
-            splitContainer1.Panel1.SuspendLayout();
-            splitContainer1.Panel2.SuspendLayout();
-            splitContainer1.SuspendLayout();
-            panel1.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)splFormMain).BeginInit();
+            splFormMain.Panel1.SuspendLayout();
+            splFormMain.Panel2.SuspendLayout();
+            splFormMain.SuspendLayout();
+            pnlStatsBar.SuspendLayout();
             SuspendLayout();
             // 
             // lblTitle
@@ -459,62 +459,62 @@
             btnSearch.UseVisualStyleBackColor = false;
             btnSearch.Click += btnSearch_Click;
             // 
-            // splitContainer1
+            // splFormMain
             // 
-            splitContainer1.BorderStyle = BorderStyle.FixedSingle;
-            splitContainer1.IsSplitterFixed = true;
-            splitContainer1.Location = new Point(59, 147);
-            splitContainer1.Name = "splitContainer1";
+            splFormMain.BorderStyle = BorderStyle.FixedSingle;
+            splFormMain.IsSplitterFixed = true;
+            splFormMain.Location = new Point(59, 147);
+            splFormMain.Name = "splFormMain";
             // 
-            // splitContainer1.Panel1
+            // splFormMain.Panel1
             // 
-            splitContainer1.Panel1.BackColor = Color.FromArgb(246, 242, 234);
-            splitContainer1.Panel1.Controls.Add(btnSearch);
-            splitContainer1.Panel1.Controls.Add(gvLibrary);
-            splitContainer1.Panel1.Controls.Add(btnClearSearch);
-            splitContainer1.Panel1.Controls.Add(btnEdit);
-            splitContainer1.Panel1.Controls.Add(cbStatusSearch);
-            splitContainer1.Panel1.Controls.Add(btnRemove);
-            splitContainer1.Panel1.Controls.Add(txtTitleOrAuthorSearch);
+            splFormMain.Panel1.BackColor = Color.FromArgb(246, 242, 234);
+            splFormMain.Panel1.Controls.Add(btnSearch);
+            splFormMain.Panel1.Controls.Add(gvLibrary);
+            splFormMain.Panel1.Controls.Add(btnClearSearch);
+            splFormMain.Panel1.Controls.Add(btnEdit);
+            splFormMain.Panel1.Controls.Add(cbStatusSearch);
+            splFormMain.Panel1.Controls.Add(btnRemove);
+            splFormMain.Panel1.Controls.Add(txtTitleOrAuthorSearch);
             // 
-            // splitContainer1.Panel2
+            // splFormMain.Panel2
             // 
-            splitContainer1.Panel2.BackColor = Color.FromArgb(246, 242, 234);
-            splitContainer1.Panel2.Controls.Add(cbGenre);
-            splitContainer1.Panel2.Controls.Add(lblTitle);
-            splitContainer1.Panel2.Controls.Add(lblAuthor);
-            splitContainer1.Panel2.Controls.Add(lblPageCount);
-            splitContainer1.Panel2.Controls.Add(btnClear);
-            splitContainer1.Panel2.Controls.Add(lblType);
-            splitContainer1.Panel2.Controls.Add(btnAdd);
-            splitContainer1.Panel2.Controls.Add(lblGenre);
-            splitContainer1.Panel2.Controls.Add(lblStatus);
-            splitContainer1.Panel2.Controls.Add(lblRating);
-            splitContainer1.Panel2.Controls.Add(txtTitle);
-            splitContainer1.Panel2.Controls.Add(txtAuthor);
-            splitContainer1.Panel2.Controls.Add(nudPageCount);
-            splitContainer1.Panel2.Controls.Add(cbType);
-            splitContainer1.Panel2.Controls.Add(nudRating);
-            splitContainer1.Panel2.Controls.Add(grpStatus);
-            splitContainer1.Panel2MinSize = 150;
-            splitContainer1.Size = new Size(1504, 549);
-            splitContainer1.SplitterDistance = 880;
-            splitContainer1.SplitterWidth = 50;
-            splitContainer1.TabIndex = 32;
+            splFormMain.Panel2.BackColor = Color.FromArgb(246, 242, 234);
+            splFormMain.Panel2.Controls.Add(cbGenre);
+            splFormMain.Panel2.Controls.Add(lblTitle);
+            splFormMain.Panel2.Controls.Add(lblAuthor);
+            splFormMain.Panel2.Controls.Add(lblPageCount);
+            splFormMain.Panel2.Controls.Add(btnClear);
+            splFormMain.Panel2.Controls.Add(lblType);
+            splFormMain.Panel2.Controls.Add(btnAdd);
+            splFormMain.Panel2.Controls.Add(lblGenre);
+            splFormMain.Panel2.Controls.Add(lblStatus);
+            splFormMain.Panel2.Controls.Add(lblRating);
+            splFormMain.Panel2.Controls.Add(txtTitle);
+            splFormMain.Panel2.Controls.Add(txtAuthor);
+            splFormMain.Panel2.Controls.Add(nudPageCount);
+            splFormMain.Panel2.Controls.Add(cbType);
+            splFormMain.Panel2.Controls.Add(nudRating);
+            splFormMain.Panel2.Controls.Add(grpStatus);
+            splFormMain.Panel2MinSize = 150;
+            splFormMain.Size = new Size(1504, 549);
+            splFormMain.SplitterDistance = 880;
+            splFormMain.SplitterWidth = 50;
+            splFormMain.TabIndex = 32;
             // 
-            // panel1
+            // pnlStatsBar
             // 
-            panel1.BackColor = Color.FromArgb(216, 224, 208);
-            panel1.Controls.Add(lblTotalBooks);
-            panel1.Controls.Add(txtTotalBooks);
-            panel1.Controls.Add(lblTBR);
-            panel1.Controls.Add(lblAverageRating);
-            panel1.Controls.Add(txtTBR);
-            panel1.Controls.Add(txtAvgRating);
-            panel1.Location = new Point(59, 52);
-            panel1.Name = "panel1";
-            panel1.Size = new Size(1504, 52);
-            panel1.TabIndex = 33;
+            pnlStatsBar.BackColor = Color.FromArgb(216, 224, 208);
+            pnlStatsBar.Controls.Add(lblTotalBooks);
+            pnlStatsBar.Controls.Add(txtTotalBooks);
+            pnlStatsBar.Controls.Add(lblTBR);
+            pnlStatsBar.Controls.Add(lblAverageRating);
+            pnlStatsBar.Controls.Add(txtTBR);
+            pnlStatsBar.Controls.Add(txtAvgRating);
+            pnlStatsBar.Location = new Point(59, 52);
+            pnlStatsBar.Name = "pnlStatsBar";
+            pnlStatsBar.Size = new Size(1504, 52);
+            pnlStatsBar.TabIndex = 33;
             // 
             // MainForm
             // 
@@ -522,8 +522,8 @@
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.FromArgb(235, 227, 216);
             ClientSize = new Size(1619, 740);
-            Controls.Add(splitContainer1);
-            Controls.Add(panel1);
+            Controls.Add(splFormMain);
+            Controls.Add(pnlStatsBar);
             Name = "MainForm";
             StartPosition = FormStartPosition.CenterScreen;
             Text = "My Library";
@@ -534,14 +534,14 @@
             grpStatus.ResumeLayout(false);
             grpStatus.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)gvLibrary).EndInit();
-            splitContainer1.Panel1.ResumeLayout(false);
-            splitContainer1.Panel1.PerformLayout();
-            splitContainer1.Panel2.ResumeLayout(false);
-            splitContainer1.Panel2.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)splitContainer1).EndInit();
-            splitContainer1.ResumeLayout(false);
-            panel1.ResumeLayout(false);
-            panel1.PerformLayout();
+            splFormMain.Panel1.ResumeLayout(false);
+            splFormMain.Panel1.PerformLayout();
+            splFormMain.Panel2.ResumeLayout(false);
+            splFormMain.Panel2.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)splFormMain).EndInit();
+            splFormMain.ResumeLayout(false);
+            pnlStatsBar.ResumeLayout(false);
+            pnlStatsBar.PerformLayout();
             ResumeLayout(false);
         }
 
@@ -582,7 +582,7 @@
         private DataGridViewTextBoxColumn colTitle;
         private DataGridViewTextBoxColumn colAuthor;
         private DataGridViewTextBoxColumn colStatus;
-        private SplitContainer splitContainer1;
-        private Panel panel1;
+        private SplitContainer splFormMain;
+        private Panel pnlStatsBar;
     }
 }

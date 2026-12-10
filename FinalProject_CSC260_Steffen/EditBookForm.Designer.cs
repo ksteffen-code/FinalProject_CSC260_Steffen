@@ -28,7 +28,6 @@
         /// </summary>
         private void InitializeComponent()
         {
-            lblTitlePlaceholder = new Label();
             lblDateAdded = new Label();
             lblTitle = new Label();
             lblAuthor = new Label();
@@ -51,27 +50,19 @@
             btnCancel = new Button();
             btnRemove = new Button();
             lblAuthorPlaceholder = new Label();
-            panel1 = new Panel();
+            pnlEditForm = new Panel();
             lblAddedDate = new Label();
+            lblTitlePlaceholder = new Label();
             grpStatus.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)nudRating).BeginInit();
             ((System.ComponentModel.ISupportInitialize)nudPageCount).BeginInit();
-            panel1.SuspendLayout();
+            pnlEditForm.SuspendLayout();
             SuspendLayout();
-            // 
-            // lblTitlePlaceholder
-            // 
-            lblTitlePlaceholder.AutoSize = true;
-            lblTitlePlaceholder.Font = new Font("Segoe UI", 20F);
-            lblTitlePlaceholder.Location = new Point(57, 31);
-            lblTitlePlaceholder.Name = "lblTitlePlaceholder";
-            lblTitlePlaceholder.Size = new Size(316, 54);
-            lblTitlePlaceholder.TabIndex = 0;
-            lblTitlePlaceholder.Text = "Title Placeholder";
             // 
             // lblDateAdded
             // 
             lblDateAdded.AutoSize = true;
+            lblDateAdded.BackColor = Color.FromArgb(246, 242, 234);
             lblDateAdded.Font = new Font("Segoe UI", 12F);
             lblDateAdded.Location = new Point(548, 40);
             lblDateAdded.Name = "lblDateAdded";
@@ -288,41 +279,44 @@
             // lblAuthorPlaceholder
             // 
             lblAuthorPlaceholder.AutoSize = true;
+            lblAuthorPlaceholder.BackColor = Color.FromArgb(246, 242, 234);
             lblAuthorPlaceholder.Font = new Font("Segoe UI", 12F);
-            lblAuthorPlaceholder.Location = new Point(61, 90);
+            lblAuthorPlaceholder.Location = new Point(67, 90);
             lblAuthorPlaceholder.Name = "lblAuthorPlaceholder";
             lblAuthorPlaceholder.Size = new Size(218, 32);
             lblAuthorPlaceholder.TabIndex = 28;
             lblAuthorPlaceholder.Text = "Author Placeholder";
             // 
-            // panel1
+            // pnlEditForm
             // 
-            panel1.BackColor = Color.FromArgb(246, 242, 234);
-            panel1.Controls.Add(cbType);
-            panel1.Controls.Add(lblTitle);
-            panel1.Controls.Add(btnRemove);
-            panel1.Controls.Add(lblAuthor);
-            panel1.Controls.Add(btnCancel);
-            panel1.Controls.Add(lblPageCount);
-            panel1.Controls.Add(btnUpdate);
-            panel1.Controls.Add(lblType);
-            panel1.Controls.Add(grpStatus);
-            panel1.Controls.Add(lblGenre);
-            panel1.Controls.Add(nudRating);
-            panel1.Controls.Add(lblStatus);
-            panel1.Controls.Add(cbGenre);
-            panel1.Controls.Add(lblRating);
-            panel1.Controls.Add(txtTitle);
-            panel1.Controls.Add(nudPageCount);
-            panel1.Controls.Add(txtAuthor);
-            panel1.Location = new Point(57, 148);
-            panel1.Name = "panel1";
-            panel1.Size = new Size(660, 580);
-            panel1.TabIndex = 29;
+            pnlEditForm.BackColor = Color.FromArgb(246, 242, 234);
+            pnlEditForm.BorderStyle = BorderStyle.FixedSingle;
+            pnlEditForm.Controls.Add(cbType);
+            pnlEditForm.Controls.Add(lblTitle);
+            pnlEditForm.Controls.Add(btnRemove);
+            pnlEditForm.Controls.Add(lblAuthor);
+            pnlEditForm.Controls.Add(btnCancel);
+            pnlEditForm.Controls.Add(lblPageCount);
+            pnlEditForm.Controls.Add(btnUpdate);
+            pnlEditForm.Controls.Add(lblType);
+            pnlEditForm.Controls.Add(grpStatus);
+            pnlEditForm.Controls.Add(lblGenre);
+            pnlEditForm.Controls.Add(nudRating);
+            pnlEditForm.Controls.Add(lblStatus);
+            pnlEditForm.Controls.Add(cbGenre);
+            pnlEditForm.Controls.Add(lblRating);
+            pnlEditForm.Controls.Add(txtTitle);
+            pnlEditForm.Controls.Add(nudPageCount);
+            pnlEditForm.Controls.Add(txtAuthor);
+            pnlEditForm.Location = new Point(57, 148);
+            pnlEditForm.Name = "pnlEditForm";
+            pnlEditForm.Size = new Size(660, 580);
+            pnlEditForm.TabIndex = 29;
             // 
             // lblAddedDate
             // 
             lblAddedDate.AutoSize = true;
+            lblAddedDate.BackColor = Color.FromArgb(246, 242, 234);
             lblAddedDate.Font = new Font("Segoe UI", 12F);
             lblAddedDate.Location = new Point(548, 90);
             lblAddedDate.Name = "lblAddedDate";
@@ -330,17 +324,28 @@
             lblAddedDate.TabIndex = 30;
             lblAddedDate.Text = "Date";
             // 
+            // lblTitlePlaceholder
+            // 
+            lblTitlePlaceholder.AutoSize = true;
+            lblTitlePlaceholder.Font = new Font("Segoe UI", 20F);
+            lblTitlePlaceholder.Location = new Point(67, 23);
+            lblTitlePlaceholder.Name = "lblTitlePlaceholder";
+            lblTitlePlaceholder.Size = new Size(316, 54);
+            lblTitlePlaceholder.TabIndex = 0;
+            lblTitlePlaceholder.Text = "Title Placeholder";
+            // 
             // EditBookForm
             // 
             AutoScaleDimensions = new SizeF(10F, 25F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.FromArgb(246, 242, 234);
             ClientSize = new Size(790, 768);
+            ControlBox = false;
+            Controls.Add(lblTitlePlaceholder);
             Controls.Add(lblAddedDate);
             Controls.Add(lblAuthorPlaceholder);
             Controls.Add(lblDateAdded);
-            Controls.Add(lblTitlePlaceholder);
-            Controls.Add(panel1);
+            Controls.Add(pnlEditForm);
             Name = "EditBookForm";
             StartPosition = FormStartPosition.CenterScreen;
             Text = "Edit Book";
@@ -349,15 +354,13 @@
             grpStatus.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)nudRating).EndInit();
             ((System.ComponentModel.ISupportInitialize)nudPageCount).EndInit();
-            panel1.ResumeLayout(false);
-            panel1.PerformLayout();
+            pnlEditForm.ResumeLayout(false);
+            pnlEditForm.PerformLayout();
             ResumeLayout(false);
             PerformLayout();
         }
 
         #endregion
-
-        private Label lblTitlePlaceholder;
         private Label lblDateAdded;
         private Label lblTitle;
         private Label lblAuthor;
@@ -380,7 +383,9 @@
         private Button btnCancel;
         private Button btnRemove;
         private Label lblAuthorPlaceholder;
-        private Panel panel1;
+        private Panel pnlEditForm;
         private Label lblAddedDate;
+        private Label lblTitlePlaceholder;
+        private Panel panel2;
     }
 }
