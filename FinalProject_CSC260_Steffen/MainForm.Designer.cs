@@ -231,6 +231,7 @@
             // 
             // nudRating
             // 
+            nudRating.DecimalPlaces = 1;
             nudRating.Font = new Font("Segoe UI", 12F);
             nudRating.Increment = new decimal(new int[] { 5, 0, 0, 65536 });
             nudRating.Location = new Point(184, 415);

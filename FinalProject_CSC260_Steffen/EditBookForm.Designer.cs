@@ -190,12 +190,17 @@
             // 
             // nudRating
             // 
+            nudRating.DecimalPlaces = 1;
             nudRating.Font = new Font("Segoe UI", 12F);
+            nudRating.Increment = new decimal(new int[] { 5, 0, 0, 65536 });
             nudRating.Location = new Point(217, 432);
+            nudRating.Maximum = new decimal(new int[] { 5, 0, 0, 0 });
+            nudRating.Minimum = new decimal(new int[] { 5, 0, 0, 65536 });
             nudRating.Name = "nudRating";
             nudRating.Size = new Size(381, 39);
             nudRating.TabIndex = 22;
             nudRating.TextAlign = HorizontalAlignment.Right;
+            nudRating.Value = new decimal(new int[] { 5, 0, 0, 65536 });
             // 
             // cbGenre
             // 
