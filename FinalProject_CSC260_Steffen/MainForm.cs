@@ -179,7 +179,7 @@ namespace FinalProject_CSC260_Steffen
                 return;
             }
 
-            EditBookForm editForm = new EditBookForm(selected);
+            EditBookForm editForm = new EditBookForm(selected, library);
             editForm.ShowDialog();
 
             if (editForm.WasRemoved)
@@ -227,7 +227,7 @@ namespace FinalProject_CSC260_Steffen
             {
                 lblGenre.Text = "Subject:";
                 cbGenre.Text = "";
-                cbGenre.Items.AddRange(new string[] { "Travel", "Memoir/Autobiogray", "Biography", "History", "Mythology", "Science", "Home & Garden", "Food, Crafts & Hobbies" });
+                cbGenre.Items.AddRange(new string[] { "Travel", "Memoir/Autobiography", "Biography", "History", "Mythology", "Science", "Home & Garden", "Food, Crafts & Hobbies" });
             }
         }
 

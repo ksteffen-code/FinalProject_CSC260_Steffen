@@ -1,4 +1,6 @@
-namespace FinalProject_CSC260_Steffen.Classes
+using FinalProject_CSC260_Steffen.Classes;
+
+namespace FinalProject_CSC260_Steffen
 {
     internal static class Program
     {

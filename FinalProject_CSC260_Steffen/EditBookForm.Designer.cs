@@ -50,7 +50,7 @@
             btnUpdate = new Button();
             btnCancel = new Button();
             btnRemove = new Button();
-            dateTimePicker1 = new DateTimePicker();
+            dtpAddedDate = new DateTimePicker();
             lblAuthorPlaceholder = new Label();
             panel1 = new Panel();
             grpStatus.SuspendLayout();
@@ -195,6 +195,7 @@
             rbFinished.TabStop = true;
             rbFinished.Text = "Finished";
             rbFinished.UseVisualStyleBackColor = true;
+            rbFinished.CheckedChanged += rbFinished_CheckedChanged;
             // 
             // nudRating
             // 
@@ -203,6 +204,7 @@
             nudRating.Name = "nudRating";
             nudRating.Size = new Size(381, 39);
             nudRating.TabIndex = 22;
+            nudRating.TextAlign = HorizontalAlignment.Right;
             // 
             // cbGenre
             // 
@@ -212,6 +214,7 @@
             cbGenre.Name = "cbGenre";
             cbGenre.Size = new Size(381, 40);
             cbGenre.TabIndex = 21;
+            cbGenre.Click += cbGenre_Click;
             // 
             // cbType
             // 
@@ -221,6 +224,7 @@
             cbType.Name = "cbType";
             cbType.Size = new Size(381, 40);
             cbType.TabIndex = 20;
+            cbType.SelectedIndexChanged += cbType_SelectedIndexChanged;
             // 
             // nudPageCount
             // 
@@ -230,6 +234,7 @@
             nudPageCount.Name = "nudPageCount";
             nudPageCount.Size = new Size(381, 39);
             nudPageCount.TabIndex = 19;
+            nudPageCount.TextAlign = HorizontalAlignment.Right;
             // 
             // txtAuthor
             // 
@@ -280,15 +285,16 @@
             btnRemove.UseVisualStyleBackColor = true;
             btnRemove.Click += btnRemove_Click;
             // 
-            // dateTimePicker1
+            // dtpAddedDate
             // 
-            dateTimePicker1.Enabled = false;
-            dateTimePicker1.Font = new Font("Segoe UI", 12F);
-            dateTimePicker1.Format = DateTimePickerFormat.Custom;
-            dateTimePicker1.Location = new Point(548, 87);
-            dateTimePicker1.Name = "dateTimePicker1";
-            dateTimePicker1.Size = new Size(169, 39);
-            dateTimePicker1.TabIndex = 27;
+            dtpAddedDate.Enabled = false;
+            dtpAddedDate.Font = new Font("Segoe UI", 12F);
+            dtpAddedDate.Format = DateTimePickerFormat.Custom;
+            dtpAddedDate.Location = new Point(548, 87);
+            dtpAddedDate.Name = "dtpAddedDate";
+            dtpAddedDate.Size = new Size(169, 39);
+            dtpAddedDate.TabIndex = 27;
+            dtpAddedDate.TabStop = false;
             // 
             // lblAuthorPlaceholder
             // 
@@ -332,7 +338,7 @@
             BackColor = Color.FromArgb(246, 242, 234);
             ClientSize = new Size(790, 768);
             Controls.Add(lblAuthorPlaceholder);
-            Controls.Add(dateTimePicker1);
+            Controls.Add(dtpAddedDate);
             Controls.Add(lblDateAdded);
             Controls.Add(lblTitlePlaceholder);
             Controls.Add(panel1);
@@ -374,7 +380,7 @@
         private Button btnUpdate;
         private Button btnCancel;
         private Button btnRemove;
-        private DateTimePicker dateTimePicker1;
+        private DateTimePicker dtpAddedDate;
         private Label lblAuthorPlaceholder;
         private Panel panel1;
     }
