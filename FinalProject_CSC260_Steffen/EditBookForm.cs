@@ -79,23 +79,6 @@ namespace FinalProject_CSC260_Steffen
                 return;
             }
 
-            //Not a duplicate
-            foreach (Book b in library.GetAllBooks())
-            {
-                if (b.Title.ToLower() == txtTitle.Text.ToLower() &&
-                   b.Author.ToLower() == txtAuthor.Text.ToLower())
-                {
-                    DialogResult result = MessageBox.Show("Another book with this title is already in your library. Do you still want to save?", "Confirm", 
-                        MessageBoxButtons.YesNo, MessageBoxIcon.Question);
-
-                    if (result == DialogResult.No)
-                        return;
-
-                    break;
-                }
-            }
-           
-
             //Update changed text or values
             bookToEdit.Title = txtTitle.Text;
             bookToEdit.Author = txtAuthor.Text;
